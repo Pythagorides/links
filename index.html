@@ -17,7 +17,7 @@
     var fo = m.folders || {}; var ex = m.externals || {};
     var key = (m.keys[k] || fo[k] || ex[k]) ? k : (m.aliases && m.aliases[k]);
     if (key && m.keys[key]) { location.replace("https://drive.google.com/file/d/" + encodeURIComponent(m.keys[key]) + "/view"); return; }
-    if (key && ex[key] && /^https?:\/\/(www\.)?(pacode\.com|legis\.state\.pa\.us)\//.test(ex[key])) { location.replace(ex[key]); return; }
+    if (key && ex[key] && /^https?:\/\/(www\.)?(pacode\.com|legis\.state\.pa\.us|courtlistener\.com|palegis\.us|pacodeandbulletin\.gov)\//.test(ex[key])) { location.replace(ex[key]); return; }
     if (key && fo[key]) { location.replace("https://drive.google.com/drive/folders/" + encodeURIComponent(fo[key])); return; }
     fail("Not found: key " + k + " is not in the map.");
   }).catch(function (e) { fail("The link map could not be loaded (" + e.message + "). Please try again."); });
